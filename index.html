@@ -1,0 +1,351 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GM_Studio Germania Martinez - Belleza & Estética</title>
+  <style>
+    /* Estilos básicos */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fafafa;
+      color: #333;
+    }
+    header {
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+    }
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-container img {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    header nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: #444;
+      font-weight: bold;
+    }
+    header nav a:hover {
+      color: #e91e63;
+    }
+    /* CORRECCION: Removí texto "lllllll" que estaba mal */
+    .hero {
+      background: url("fondo.jpeg") center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      margin: 0 0 20px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+    }
+    .hero a {
+      display: inline-block;
+      padding: 12px 25px;
+      background: #e91e63;
+      color: white;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: bold;
+    }
+    section {
+      padding: 60px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+    section h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      color: #e91e63;
+    }
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .service {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .service img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .service h3 {
+      margin: 15px 0 10px;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+    .gallery img {
+      width: 100%;
+      border-radius: 10px;
+      height: 160px;
+      object-fit: cover;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+    form {
+      max-width: 600px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    form input, form textarea, form select {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    form button {
+      padding: 12px;
+      background: #e91e63;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    form button:hover {
+      background: #d81b60;
+    }
+    footer {
+      background: #111;
+      color: #eee;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+    footer a {
+      color: #e91e63;
+      text-decoration: none;
+    }
+
+    /* Modal para ampliar imágenes */
+    #modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.9);
+      justify-content: center;
+      align-items: center;
+    }
+    #modal img {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 10px;
+    }
+    #cerrar {
+      position: absolute;
+      top: 20px; right: 30px;
+      font-size: 40px;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 768px) {
+      header .container {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px 20px;
+      }
+      header nav {
+        margin-top: 10px;
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      header nav a {
+        margin-left: 0;
+        font-size: 1rem;
+        padding: 5px 10px;
+        background: #e91e63;
+        color: white;
+        border-radius: 20px;
+        text-align: center;
+      }
+      header nav a:hover {
+        background: #d81b60;
+        color: white;
+      }
+      .hero {
+        padding: 60px 15px;
+      }
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+      section {
+        padding: 40px 10px;
+      }
+      .service img {
+        height: 140px;
+      }
+      .gallery img {
+        height: 120px;
+      }
+      form {
+        padding: 0 10px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        padding: 40px 10px;
+      }
+      .hero h1 {
+        font-size: 1.4rem;
+      }
+      header nav {
+        flex-direction: column;
+        gap: 8px;
+      }
+      header nav a {
+        font-size: 0.9rem;
+        padding: 7px 12px;
+      }
+      .service img {
+        height: 120px;
+      }
+      .gallery img {
+        height: 100px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header con imagen en la esquina -->
+  <header>
+    <div class="container">
+      <div class="logo-container">
+        <img src="fondo.jpeg" alt="Logo GM_Studio">
+        <h1>GM_Studio Germania Martinez</h1>
+      </div>
+      <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#galeria">Galería</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="inicio" class="hero">
+    <h1>Bienvenida GM_Studio Germania Martinez</h1>
+    <p>Un espacio para tu belleza y bienestar. Corte, peinado, manicure, faciales y más.</p>
+  </section>
+
+  <!-- Servicios -->
+  <section id="servicios">
+    <h2>Nuestros Servicios</h2>
+    <div class="services">
+      <div class="service">
+        <img src="https://resizer.sevilla.abc.es/resizer/resizer.php?imagen=https://sevilla.abc.es/estilo/bulevarsur/wp-content/uploads/sites/14/2021/11/semirrecogido-pelo-corto-p.jpg&nuevoancho=652" alt="Corte y peinado">
+        <h3>Corte & Peinado</h3>
+        <p>Estilo personalizado y peinado profesional</p>
+        <p><strong></strong></p>
+      </div>
+      <div class="service">
+        <img src="https://media.istockphoto.com/id/1384893122/es/foto/pedicurista-aplicando-esmalte-de-u%C3%B1as-en-las-u%C3%B1as-de-los-pies-de-la-mujer-en-el-sal%C3%B3n-de.jpg?s=612x612&w=0&k=20&c=03_0bSQOcYurfUA3evUhGN0Jf6G8UuLJqLGdNC7KLyA=" alt="Manicure">
+        <h3>Manicure & Pedicure</h3>
+        <p>Esmaltado tradicional o semipermanente</p>
+        <p><strong></strong></p>
+      </div>
+      <div class="service">
+        <img src="https://dermacross.cl/cdn/shop/articles/Todo_lo_que_debes_saber_antes_de_realizarte_un_tratamiento_facial_553x.jpg?v=1649208828" alt="Facial">
+        <h3>Tratamiento Facial</h3>
+        <p>Limpieza profunda</p>
+        <p><strong></strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galería -->
+  <section id="galeria">
+    <h2>Galería</h2>
+    <div class="gallery">
+      <img src="b853168a-8ff8-4f54-96c7-83d7f5bb9c71.jpg" alt="Foto 1" onclick="abrirImagen(this)">
+      <img src="WhatsApp Image 2025-09-22 at 13.22.50.jpeg" alt="Foto 2" onclick="abrirImagen(this)">
+      <img src="022cc434-9781-4b27-8e72-9faa1c0e1499.jpg" alt="Foto 3" onclick="abrirImagen(this)">
+      <img src="264c440e-d0fe-4941-a92f-3c2a9badc62d.jpg" alt="Foto 4" onclick="abrirImagen(this)">
+    </div>
+  </section>
+
+  <!-- Modal para ampliar -->
+  <div id="modal" onclick="cerrarImagen()">
+    <span id="cerrar">&times;</span>
+    <img id="imagenGrande" alt="Imagen ampliada">
+  </div>
+
+  <script>
+    function abrirImagen(img) {
+      document.getElementById("modal").style.display = "flex";
+      document.getElementById("imagenGrande").src = img.src;
+    }
+    function cerrarImagen() {
+      document.getElementById("modal").style.display = "none";
+    }
+  </script>
+
+  <!-- Contacto -->
+  <section id="contacto">
+    <h2>Contacto</h2>
+    <p style="text-align:center;">
+      📍 Dirección: salitre <br><br>
+      <a href="https://www.tiktok.com/@germaniamartinezquimi?_t=ZM-8zwlp2hVNCG&_r=1" target="_blank" style="text-decoration: none; color: inherit;">
+        <img src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png"
+             alt="TikTok" width="20" style="vertical-align: middle; margin-right: 5px;">
+        TikTok: Germania martinez qu
+      </a>
+    </p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 GM_Studio Germania Martinez | <a href="#inicio">Volver arriba</a></p>
+  </footer>
+
+</body>
+</html>
